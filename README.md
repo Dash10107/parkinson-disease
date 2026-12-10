@@ -297,7 +297,7 @@ uv sync --extra dev        # environment, server and test dependencies
 uv run pytest              # optional: run the test suite
 ```
 
-Prebuilt wheels (with bundled calibration data, no Git LFS required) are attached to every [GitHub Release](https://github.com/VirusHacks/parkinson-disease/releases) and published on release to PyPI (`openenv-parkinsons-motor`) and GHCR (`ghcr.io/virushacks/parkinson-disease`).
+Prebuilt Python wheels (with bundled calibration data, no Git LFS required) are attached to every [GitHub Release](https://github.com/VirusHacks/parkinson-disease/releases) and published on release to PyPI (`openenv-parkinsons-motor`); container images are published to GHCR (`ghcr.io/virushacks/parkinson-disease`).
 
 Add `--extra analysis` for the plotting scripts and `--extra rl` for the Gymnasium interface
 ([docs/RL.md](docs/RL.md)). GRPO training needs a GPU stack (torch, TRL,

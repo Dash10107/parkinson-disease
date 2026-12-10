@@ -32,6 +32,7 @@ jobs:
               context.repo.owner.toLowerCase(),
               "dash10107",
               "virushacks",
+              "wizardsweb",
             ]);
 
             const openPRs = await github.paginate(github.rest.pulls.list, {
@@ -95,13 +96,19 @@ jobs:
               const lastActivityMs = Math.max(latestAssignMs, ...assigneeCommentTimes);
               const inactiveDays = (now - lastActivityMs) / DAY_MS;
 
-              const hasReminder = comments.some(
+              const reminderComments = comments.filter(
                 (c) =>
                   (c.body || "").includes(REMINDER_MARKER) &&
-                  new Date(c.created_at).getTime() >= latestAssignMs,
+                  new Date(c.created_at).getTime() >= lastActivityMs,
               );
+              const latestReminderMs =
+                reminderComments.length > 0
+                  ? Math.max(...reminderComments.map((c) => new Date(c.created_at).getTime()))
+                  : null;
+              const daysSinceReminder =
+                latestReminderMs !== null ? (now - latestReminderMs) / DAY_MS : 0;
 
-              if (inactiveDays >= UNASSIGN_DAYS) {
+              if (latestReminderMs !== null && daysSinceReminder >= UNASSIGN_DAYS - REMIND_DAYS) {
                 await github.rest.issues.removeAssignees({
                   ...context.repo,
                   issue_number: issue.number,
@@ -115,7 +122,7 @@ jobs:
                     "without a linked PR or update so another contributor can pick this up. " +
                     "No worries at all — comment `/take` anytime if you'd like to resume!",
                 });
-              } else if (inactiveDays >= REMIND_DAYS && !hasReminder) {
+              } else if (inactiveDays >= REMIND_DAYS && latestReminderMs === null) {
                 await github.rest.issues.createComment({
                   ...context.repo,
                   issue_number: issue.number,

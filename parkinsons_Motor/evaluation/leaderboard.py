@@ -127,6 +127,13 @@ def to_markdown(entries: list[dict[str, Any]]) -> str:
         lines.append(
             f"| {e['name']} | {e['kind']} | {cells} | [`{e['source']}`](../{e['source']}) |"
         )
+    hard_threshold = TASK_REGISTRY["hard"].success_threshold
+    deployable_hard = [
+        e["tasks"]["hard"]["mean"]
+        for e in ranked
+        if not e["kind"].startswith("oracle") and "hard" in e["tasks"]
+    ]
+    best_hard = max(deployable_hard, default=0.0)
     lines += [
         "",
         "## Notes",
@@ -144,8 +151,8 @@ def to_markdown(entries: list[dict[str, Any]]) -> str:
         "",
         "## Open challenge: beat `hard`",
         "",
-        "No deployable controller on the board passes `hard` yet (threshold `0.42`, current highest",
-        "mean `0.346`). Trained RL agents (PPO, SAC, recurrent policies), classical controllers",
+        f"No deployable controller on the board passes `hard` yet (threshold `{hard_threshold:.2f}`, current highest",
+        f"mean `{best_hard:.3f}`). Trained RL agents (PPO, SAC, recurrent policies), classical controllers",
         "(PID, MPC), scripted policies and fine-tuned LLMs are all welcome. See",
         "[EXTENDING.md](./EXTENDING.md#add-a-policy-and-put-it-on-the-leaderboard),",
         "[RL.md](./RL.md) and the [CPU quickstart notebook](../notebooks/quickstart_gym_controller.ipynb),",

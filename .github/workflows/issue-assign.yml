@@ -63,8 +63,13 @@ jobs:
                   issue_number: issue.number,
                   assignees: [user],
                 });
-                body = `Thanks for letting us know, @${user} — you've been unassigned. ` +
-                  "This issue is open again for anyone to claim with `/take`.";
+                const remaining = assignees.filter(
+                  (a) => a.toLowerCase() !== user.toLowerCase(),
+                );
+                body = remaining.length > 0
+                  ? `Thanks for letting us know, @${user} — you've been unassigned (@${remaining.join(", @")} still assigned).`
+                  : `Thanks for letting us know, @${user} — you've been unassigned. ` +
+                    "This issue is open again for anyone to claim with `/take`.";
               }
             }
 

@@ -42,7 +42,7 @@ duplicated. Remember that MotorAssistEnv is a research simulator, not a medical 
 - **Goal:** Extend `parkinsons_Motor/evaluation/leaderboard.py` and the evaluation suite to report
   scores across all seven expert tasks (`fragile_patient`, `refractory_patient`,
   `surgical_followup`, `nocturnal_transition`, `medication_interaction`, `exercise_bout`,
-  `dual_crisis`) so zero-shot transfer is visible alongside the main ladder.
+  `personalization_generalization`) so zero-shot transfer is visible alongside the main ladder.
 - **Deliverable:** Updated evaluator, leaderboard generator, tests, and regenerated leaderboard docs.
 
 ## 4. Clinically grounded tasks and patient profiles
